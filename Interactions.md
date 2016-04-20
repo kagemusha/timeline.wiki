@@ -37,7 +37,7 @@
 
 ## Exceptional conditions
 
-## Player leaves game
+### Player leaves game
 
 
 
