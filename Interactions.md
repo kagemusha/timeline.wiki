@@ -1,26 +1,28 @@
-# Normal Flow
+## Normal Flow
 
-## Creating a Game
+### Creating a Game
 
 * Creator choses a name and game code, which POSTed to server games route
 * Server returns Game and Player models, and creates the game channel
 * Client connects to the game channel
 
-## Joining a Game
+### Joining a Game
 
 * Player choses a name and fills in the game code and POSTs to the players route
 * Server returns Game and Player models
 * Client connects to the game channel
 
-## Starting the Game
+### Starting the Game
 
 * Creator clicks the Start Game button
 * A start-game message gets pushed to the game channel
+* Server must:
+    * update game status to something like "in progress"
+    * order cards to be played
 * All players receive game-started message
-* Status of the game must be updated to something like "in progress"
 * Clients must receive channel message telling them the current card and whose turn it is
 
-## Taking a Turn
+### Taking a Turn
 
 * Player places a card on the board
 * card-placed message sent to server
@@ -33,7 +35,7 @@
     - if game continues, send out message with new card and whose turn it is
 
 
-# Exceptional conditions
+## Exceptional conditions
 
 ## Player leaves game
 
